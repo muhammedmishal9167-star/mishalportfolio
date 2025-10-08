@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammed Mishal A.M. - Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* General Styling */
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #333;
+            --text-light: #f4f4f4;
+            --gradient: linear-gradient(135deg, #007BFF, #0056b3);
+            --gradient-hover: linear-gradient(135deg, #0056b3, #004494);
+            --light-bg: #f8f9fa;
+            --dark-bg: #121212;
+            --card-light: #ffffff;
+            --card-dark: #1e1e1e;
+            --text-dark: #333;
+            --text-light-mode: #555;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+            --accent-color: #ff6b6b;
+        }
+
+        .light-theme {
+            --bg-color: var(--light-bg);
+            --text-color: var(--text-dark);
+            --card-bg: var(--card-light);
+            --nav-bg: rgba(248, 249, 250, 0.95);
+            --footer-bg: rgba(248, 249, 250, 0.95);
+            --shadow: var(--shadow-light);
+            --text-secondary: var(--text-light-mode);
+        }
+
+        .dark-theme {
+            --bg-color: var(--dark-bg);
+            --text-color: var(--text-light);
+            --card-bg: var(--card-dark);
+            --nav-bg: rgba(30, 30, 30, 0.95);
+            --footer-bg: rgba(30, 30, 30, 0.95);
+            --shadow: var(--shadow-dark);
+            --text-secondary: #aaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+            transition: left 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo:hover::after {
+            left: 0;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 5rem;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 4rem 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        #hero {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            min-height: 100vh;
+            padding-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 60%;
+            animation: fadeIn 1s ease-in-out;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .hero-content h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 30px rgba(0, 123, 255, 0.5);
+            transition: all 0.5s ease;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: var(--gradient);
+            z-index: -1;
+            animation: rotate 10s linear infinite;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 40px rgba(0, 123, 255, 0.7);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2.5rem;
+            background: var(--gradient);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-hover);
+            transition: left 0.4s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        /* Floating Background Elements */
+        .floating-bg {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(0, 123, 255, 0.1);
+            filter: blur(40px);
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bg-1 {
+            top: 10%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            animation-delay: 0s;
+        }
+
+        .bg-2 {
+            bottom: 10%;
+            right: 10%;
+            width: 250px;
+            height: 250px;
+            animation-delay: 2s;
+        }
+
+        .bg-3 {
+            top: 50%;
+            left: 5%;
+            width: 200px;
+            height: 200px;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px);
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* General Section Styling */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .section-title:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .section-title:hover::after {
+            width: 120px;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-width: 800px;
+            width: 100%;
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        .section-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+            margin: 0;
+        }
+
+        .section-content.expanded {
+            max-height: 2000px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        /* Reduced spacing for specific sections */
+        #about, #education, #skills {
+            padding: 3rem 5%;
+            min-height: 80vh;
+        }
+
+        .card {
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            text-align: left;
+            border-left: 5px solid transparent;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.05;
+            transition: left 0.4s ease;
+            z-index: 0;
+        }
+
+        .card:hover {
+            border-left-color: var(--primary-color);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 25px var(--shadow);
+        }
+
+        .card:hover::before {
+            left: 0;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .skills-grid span {
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .skills-grid span::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.3s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .skills-grid span:hover {
+            color: white;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .skills-grid span:hover::before {
+            left: 0;
+        }
+
+        /* Projects Section */
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .project-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .project-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 3px 10px rgba(0, 123, 255, 0.3);
+        }
+
+        .project-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-hover);
+            transition: left 0.3s ease;
+            z-index: -1;
+            border-radius: 8px;
+        }
+
+        .project-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.5);
+        }
+
+        .project-btn:hover::before {
+            left: 0;
+        }
+
+        .project-btn:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 3px 10px rgba(0, 123, 255, 0.4);
+        }
+
+        /* Calculator Project */
+        .calculator-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px var(--shadow);
+            max-width: 400px;
+            margin: 0 auto;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .calculator {
+            width: 100%;
+            background: var(--bg-color);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: inset 0 0 10px var(--shadow);
+        }
+
+        .calculator-display {
+            width: 100%;
+            height: 60px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-align: right;
+            padding: 0 1rem;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calc-btn {
+            height: 50px;
+            border: none;
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px var(--shadow);
+        }
+
+        .calc-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+        }
+
+        .calc-btn:active {
+            transform: scale(0.95);
+        }
+
+        .calc-btn.operator {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .calc-btn.operator:hover {
+            background: #0056b3;
+        }
+
+        .calc-btn.equals {
+            background: #28a745;
+            color: white;
+        }
+
+        .calc-btn.equals:hover {
+            background: #218838;
+        }
+
+        .calc-btn.clear {
+            background: #dc3545;
+            color: white;
+        }
+
+        .calc-btn.clear:hover {
+            background: #c82333;
+        }
+
+        /* Certificates Section */
+        #certificates {
+            min-height: auto;
+        }
+
+        .certificate-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .certificate-item {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .certificate-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 25px rgba(0, 123, 255, 0.3);
+        }
+
+        .certificate-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.4s ease;
+        }
+
+        .certificate-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .certificate-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .certificate-item:hover .certificate-actions {
+            opacity: 1;
+        }
+
+        .certificate-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .certificate-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Modal for Certificate View */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        #contact {
+            min-height: auto;
+        }
+
+        .contact-details {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .contact-details a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .contact-details a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-details a:hover::after {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--footer-bg);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid var(--shadow);
+            color: var(--text-color);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards;
+        }
+
+        .fade-in.delay-1 { animation-delay: 0.5s; }
+        .fade-in.delay-2 { animation-delay: 1s; }
+        .fade-in.delay-3 { animation-delay: 1.5s; }
+
+        .animated-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Click Effect */
+        .click-effect {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(0, 123, 255, 0.5);
+            pointer-events: none;
+            z-index: 9999;
+            animation: clickAnimation 0.6s ease-out forwards;
+        }
+
+        @keyframes clickAnimation {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #hero {
+                flex-direction: column-reverse;
+                padding-top: 6rem;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+                margin-top: 2rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            header {
+                padding: 1rem 5%;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                background: var(--nav-bg);
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px var(--shadow);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <header>
+        <nav>
+            <div class="logo" id="logo">Muhammed Mishal</div>
+            <ul id="navMenu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="floating-bg bg-1"></div>
+            <div class="floating-bg bg-2"></div>
+            <div class="floating-bg bg-3"></div>
+            <div class="hero-content">
+                <h1 class="fade-in">Hi, I'm Muhammed Mishal A.M.</h1>
+                <p class="fade-in delay-1">I'm a BCA student with a passion for software development.</p>
+                <a href="#contact" class="cta-button fade-in delay-2">Get In Touch</a>
+            </div>
+            <div class="hero-image fade-in delay-3">
+                <img src="personal imge.jpeg" alt="Muhammed Mishal A.M.">
+            </div>
+        </section>
+
+        <section id="about" class="animated-section">
+            <h2 class="section-title" id="aboutTitle">
+                Career Goal
+                <i class="fas fa-chevron-down toggle-icon" id="aboutToggle"></i>
+            </h2>
+            <div class="section-content expanded" id="aboutContent">
+                <p>To pursue a challenging career in the IT field where I can apply my knowledge of programming, cloud technologies, and web development. My goal is to contribute to innovative projects, continuously improve my technical skills, and grow into a cloud and software solutions expert.</p>
+            </div>
+        </section>
+
+        <section id="education" class="animated-section">
+            <h2 class="section-title" id="educationTitle">
+                Education
+                <i class="fas fa-chevron-down toggle-icon" id="educationToggle"></i>
+            </h2>
+            <div class="section-content expanded" id="educationContent">
+                <div class="card">
+                    <h3>BCA (AWS, AI, DL)</h3>
+                    <p>Srinivas University, Mangalore</p>
+                    <p>2024 - 2027</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="animated-section">
+            <h2 class="section-title" id="skillsTitle">
+                Skills
+                <i class="fas fa-chevron-down toggle-icon" id="skillsToggle"></i>
+            </h2>
+            <div class="section-content expanded" id="skillsContent">
+                <div class="skills-grid">
+                    <span>C</span>
+                    <span>C++</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>MySQL</span>
+                    <span>Excel</span>
+                    <span>Word</span>
+                    <span>PowerPoint</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="animated-section">
+            <h2 class="section-title" id="projectsTitle">
+                Projects
+                <i class="fas fa-chevron-down toggle-icon" id="projectsToggle"></i>
+            </h2>
+            <div class="section-content expanded" id="projectsContent">
+                <div class="card project-card">
+                    <h3>Portfolio Website</h3>
+                    <p>Created a personal website to showcase skills and projects. This project demonstrates proficiency in HTML, CSS, and JavaScript.</p>
+                </div>
+                <div class="card project-card">
+                    <h3>Interactive Calculator</h3>
+                    <p>A fully functional calculator built with HTML, CSS, and JavaScript that performs basic arithmetic operations.</p>
+                    <div class="project-actions">
+                        <button class="project-btn" id="useCalculatorBtn"><i class="fas fa-calculator"></i> Use Calculator</button>
+                    </div>
+                    <div class="calculator-container" id="calculatorContainer">
+                        <div class="calculator">
+                            <input type="text" class="calculator-display" id="calcDisplay" readonly>
+                            <div class="calculator-buttons">
+                                <button class="calc-btn clear" onclick="clearDisplay()">C</button>
+                                <button class="calc-btn" onclick="deleteLast()">⌫</button>
+                                <button class="calc-btn operator" onclick="appendToDisplay('/')">/</button>
+                                <button class="calc-btn operator" onclick="appendToDisplay('*')">×</button>
+                                
+                                <button class="calc-btn" onclick="appendToDisplay('7')">7</button>
+                                <button class="calc-btn" onclick="appendToDisplay('8')">8</button>
+                                <button class="calc-btn" onclick="appendToDisplay('9')">9</button>
+                                <button class="calc-btn operator" onclick="appendToDisplay('-')">-</button>
+                                
+                                <button class="calc-btn" onclick="appendToDisplay('4')">4</button>
+                                <button class="calc-btn" onclick="appendToDisplay('5')">5</button>
+                                <button class="calc-btn" onclick="appendToDisplay('6')">6</button>
+                                <button class="calc-btn operator" onclick="appendToDisplay('+')">+</button>
+                                
+                                <button class="calc-btn" onclick="appendToDisplay('1')">1</button>
+                                <button class="calc-btn" onclick="appendToDisplay('2')">2</button>
+                                <button class="calc-btn" onclick="appendToDisplay('3')">3</button>
+                                <button class="calc-btn equals" onclick="calculateResult()" rowspan="2">=</button>
+                                
+                                <button class="calc-btn" onclick="appendToDisplay('0')" style="grid-column: span 2;">0</button>
+                                <button class="calc-btn" onclick="appendToDisplay('.')">.</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificates" class="animated-section">
+            <h2 class="section-title" id="certificatesTitle">
+                Certificates
+                <i class="fas fa-chevron-down toggle-icon" id="certificatesToggle"></i>
+            </h2>
+            <div class="section-content expanded" id="certificatesContent">
+                <div class="certificate-gallery">
+                    <div class="certificate-item">
+                        <img src="certi 1.jpeg" alt="Infosys C++ Certificate">
+                        <div class="certificate-actions">
+                            <button class="certificate-btn" onclick="viewCertificate('certi 1.jpeg')">View</button>
+                            <button class="certificate-btn" onclick="downloadCertificate('certi 1.jpeg', 'Infosys_C++_Certificate')">Download</button>
+                        </div>
+                    </div>
+                    <div class="certificate-item">
+                        <img src="certi 2.jpeg" alt="Simplilearn AI Certificate">
+                        <div class="certificate-actions">
+                            <button class="certificate-btn" onclick="viewCertificate('certi 2.jpeg')">View</button>
+                            <button class="certificate-btn" onclick="downloadCertificate('certi 2.jpeg', 'Simplilearn_AI_Certificate')">Download</button>
+                        </div>
+                    </div>
+                    <div class="certificate-item">
+                        <img src="certi 3.jpeg" alt="Infosys C Certificate">
+                        <div class="certificate-actions">
+                            <button class="certificate-btn" onclick="viewCertificate('certi 3.jpeg')">View</button>
+                            <button class="certificate-btn" onclick="downloadCertificate('certi 3.jpeg', 'Infosys_C_Certificate')">Download</button>
+                        </div>
+                    </div>
+                    <div class="certificate-item">
+                        <img src="certi 4.jpeg" alt="freeCodeCamp JS Certificate">
+                        <div class="certificate-actions">
+                            <button class="certificate-btn" onclick="viewCertificate('certi 4.jpeg')">View</button>
+                            <button class="certificate-btn" onclick="downloadCertificate('certi 4.jpeg', 'freeCodeCamp_JS_Certificate')">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="animated-section">
+            <h2 class="section-title" id="contactTitle">
+                Get In Touch
+                <i class="fas fa-chevron-down toggle-icon" id="contactToggle"></i>
+            </h2>
+            <div class="section-content expanded" id="contactContent">
+                <div class="contact-details">
+                    <p>Email: <a href="mailto:muhammedmishal9167@gmail.com">muhammedmishal9167@gmail.com</a></p>
+                    <p>Phone: <a href="tel:+91 8157881593">+91 8157881593</a></p>
+                    <p>Location: Vadakara, India</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Certificate Modal -->
+    <div class="modal" id="certificateModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <img id="modalImage" src="" alt="Certificate">
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Muhammed Mishal A.M. | All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-theme')) {
+                body.classList.replace('light-theme', 'dark-theme');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                body.classList.replace('dark-theme', 'light-theme');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // Logo Click to Home
+        document.getElementById('logo').addEventListener('click', function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+
+        // Click Effect
+        document.addEventListener('click', function(e) {
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.style.left = e.pageX - 10 + 'px';
+            effect.style.top = e.pageY - 10 + 'px';
+            document.body.appendChild(effect);
+            
+            setTimeout(() => {
+                effect.remove();
+            }, 600);
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Scroll Progress Bar
+        window.onscroll = function() {
+            updateProgressBar();
+            toggleBackToTop();
+        };
+
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        }
+
+        // Back to Top Button
+        function toggleBackToTop() {
+            const backToTopBtn = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        }
+
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+
+        // Section Animation on Scroll
+        document.addEventListener("DOMContentLoaded", function() {
+            const sections = document.querySelectorAll('.animated-section');
+        
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+        
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            };
+        
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+        
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // Expand/Collapse Section Functionality
+        function setupSectionToggle(titleId, contentId, toggleId) {
+            const title = document.getElementById(titleId);
+            const content = document.getElementById(contentId);
+            const toggle = document.getElementById(toggleId);
+            
+            title.addEventListener('click', function() {
+                if (content.classList.contains('expanded')) {
+                    content.classList.remove('expanded');
+                    content.classList.add('collapsed');
+                    toggle.classList.add('rotated');
+                } else {
+                    content.classList.remove('collapsed');
+                    content.classList.add('expanded');
+                    toggle.classList.remove('rotated');
+                }
+            });
+        }
+
+        // Set up toggle functionality for all sections
+        setupSectionToggle('aboutTitle', 'aboutContent', 'aboutToggle');
+        setupSectionToggle('educationTitle', 'educationContent', 'educationToggle');
+        setupSectionToggle('skillsTitle', 'skillsContent', 'skillsToggle');
+        setupSectionToggle('projectsTitle', 'projectsContent', 'projectsToggle');
+        setupSectionToggle('certificatesTitle', 'certificatesContent', 'certificatesToggle');
+        setupSectionToggle('contactTitle', 'contactContent', 'contactToggle');
+
+        // Calculator Functions
+        function appendToDisplay(value) {
+            document.getElementById('calcDisplay').value += value;
+        }
+
+        function clearDisplay() {
+            document.getElementById('calcDisplay').value = '';
+        }
+
+        function deleteLast() {
+            const display = document.getElementById('calcDisplay');
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculateResult() {
+            const display = document.getElementById('calcDisplay');
+            try {
+                // Replace × with * for evaluation
+                const expression = display.value.replace(/×/g, '*');
+                display.value = eval(expression);
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        // Show/Hide Calculator
+        document.getElementById('useCalculatorBtn').addEventListener('click', function() {
+            const calculatorContainer = document.getElementById('calculatorContainer');
+            if (calculatorContainer.style.display === 'block') {
+                calculatorContainer.style.display = 'none';
+            } else {
+                calculatorContainer.style.display = 'block';
+                calculatorContainer.scrollIntoView({behavior: 'smooth', block: 'center'});
+            }
+        });
+
+        // Certificate Modal Functions
+        function viewCertificate(imageSrc) {
+            const modal = document.getElementById('certificateModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = imageSrc;
+            modal.style.display = 'flex';
+        }
+
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('certificateModal').style.display = 'none';
+        });
+
+        // Close modal when clicking outside the image
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('certificateModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        function downloadCertificate(imageSrc, fileName) {
+            // In a real implementation, this would download the actual certificate file
+            alert(`In a real implementation, this would download the certificate: ${fileName}`);
+            
+            // For demo purposes, we'll create a simple download simulation
+            const link = document.createElement('a');
+            link.href = imageSrc;
+            link.download = fileName + '.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
